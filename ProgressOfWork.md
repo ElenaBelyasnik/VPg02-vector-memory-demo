@@ -63,3 +63,62 @@
 
 **Планируется дальше:**
 - Подключиться к Pinecone (индекс `nemo`) и реализовать сохранение/поиск векторов.
+
+### Шаг 4. Модуль конфигурации и .gitignore (2026-12-19)
+
+**Сделано:**
+- `.env.example` дополнен полным набором переменных: `PROXYAPI_KEY`,
+  `PINECONE_API_KEY`, `PINECONE_INDEX_NAME`, `PINECONE_HOST`,
+  `OPENAI_BASE_URL`, `EMBEDDING_MODEL`, `TELEGRAM_BOT_TOKEN`.
+- Создан `config.py`: загрузка `.env`, константы для всех переменных,
+  функция `validate_config()` с понятной ошибкой о недостающих ключах.
+- Создан `.gitignore` (артефакты Python, venv/, IDE, `.env`).
+- `requirements.txt`: пакет `pinecone-client` заменён на `pinecone`.
+- Репозиторий инициализирован, папка `Drafts/` исключена из git.
+
+**Сложности:**
+- Не было.
+
+**Планируется дальше:**
+- Реализовать клиент Pinecone и загрузку данных.
+
+### Шаг 5. Клиент Pinecone (2026-12-19)
+
+**Сделано:**
+- Создан `pine.py` с классом `PineconeClient`: подключение/создание
+  индекса, upsert, поиск (query), fetch по ID, удаление, очистка,
+  статистика. Все методы с docstrings и обработкой ошибок.
+- API класса: `PineconeClient()` (ключ из `PINECONE_API_KEY`, имя индекса
+  из `PINECONE_INDEX_NAME`), `connect_to_index()` (имя и размерность
+  берутся из `.env` и констант), `upsert_vectors()` возвращает
+  `{"status", "success_count", "error_count"}`, `get_index_stats()`.
+- Создание индекса: ServerlessSpec(aws, us-east-1), метрика cosine,
+  размерность 1536, `VectorType.DENSE`.
+
+**Сложности:**
+- Ошибка 400 «This index has a document schema» при первой попытке записи:
+  индекс `nemo` был создан с document schema. Решено: удалить индексы и
+  пересоздать с явным `VectorType.DENSE`.
+
+**Планируется дальше:**
+- Загрузить набор фактов в индекс и проверить поиск.
+
+### Шаг 6. Загрузка фактов в Pinecone (2026-12-19)
+
+**Сделано:**
+- Создан `test2.py`: список `car_phrases` из 100 фраз (50 про Nissan Juke,
+  50 про Volkswagen Beetle) и скрипт загрузки в Pinecone — для каждой фразы
+  получается эмбеддинг через ProxyAPI и сохраняется вектор с метаданными
+  `text` и `category` (`nissan_juke` / `volkswagen_beetle`).
+- Индекс `nemo` пересоздан с vector schema (dense, 1536, cosine).
+- Запуск подтверждён пользователем: все фразы обработаны корректно.
+- `README.md` актуализирован: структура проекта, стек, разделы запуска
+  test.py / test2.py / pine.py.
+
+**Сложности:**
+- Старый индекс с document schema пришлось удалить полностью; новый
+  создаётся скриптом автоматически с `VectorType.DENSE`.
+
+**Планируется дальше:**
+- Реализовать поиск по загруженным данным (semantic search).
+- Интеграция с Telegram-ботом (токен уже в `.env`).
