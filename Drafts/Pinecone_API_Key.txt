@@ -1,0 +1,10 @@
+Ключи Pinecone
+
+homework-key
+
+pcsk_4iq1VJ_UiRDJiETypg9sQs6MS984ho9tXqQAjA2bcRast9v6o62C1cBD8jjTvhtw9x63vM
+
+
+Ключ proxyapi
+
+OPENAI_API_KEY=sk-iOH7VSEtHHmouI8KgbMRYNSPCyvuXnc8
