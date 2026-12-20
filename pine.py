@@ -74,6 +74,13 @@ class PineconeClient:
         self.index_name = index_name or self.index_name
         self.dimension = dimension or DIMENSION
 
+        # На всякий случай проверяем, что имя индекса задано
+        if not self.index_name:
+            raise RuntimeError(
+                "Не задано имя индекса: укажите PINECONE_INDEX_NAME в .env "
+                "или передайте index_name."
+            )
+
         try:
             existing_names = [idx.name for idx in self.pc.list_indexes()]
         except Exception as exc:

@@ -7,7 +7,7 @@ Nissan Juke и 50 про Volkswagen Beetle) и загружает их в инд
 
 from openai import OpenAI
 
-from config import EMBEDDING_MODEL, OPENAI_BASE_URL, PROXYAPI_KEY
+from config import EMBEDDING_MODEL, OPENAI_BASE_URL, PROXYAPI_KEY, validate_config
 from pine import PineconeClient
 
 
@@ -21,8 +21,11 @@ def get_embedding(text: str) -> list[float]:
         list[float]: Вектор эмбеддинга.
 
     Raises:
-        Exception: Если запрос к API завершился ошибкой.
+        RuntimeError: Если EMBEDDING_MODEL не задан или запрос к API завершился ошибкой.
     """
+    if EMBEDDING_MODEL is None:
+        raise RuntimeError("Переменная окружения EMBEDDING_MODEL не задана (проверьте файл .env)")
+    
     client = OpenAI(base_url=OPENAI_BASE_URL, api_key=PROXYAPI_KEY)
     response = client.embeddings.create(input=text, model=EMBEDDING_MODEL)
     return response.data[0].embedding

@@ -36,6 +36,8 @@ OPENAI_BASE_URL: str | None = os.getenv("OPENAI_BASE_URL")
 EMBEDDING_MODEL: str | None = os.getenv("EMBEDDING_MODEL")
 # Токен Telegram-бота
 TELEGRAM_BOT_TOKEN: str | None = os.getenv("TELEGRAM_BOT_TOKEN")
+# Модель генерации ответов (чат-модель)
+CHAT_MODEL: str | None = os.getenv("CHAT_MODEL")
 
 # Имена обязательных переменных окружения
 REQUIRED_ENV_VARS = (
@@ -46,6 +48,7 @@ REQUIRED_ENV_VARS = (
     "OPENAI_BASE_URL",
     "EMBEDDING_MODEL",
     "TELEGRAM_BOT_TOKEN",
+    "CHAT_MODEL",
 )
 
 
